@@ -47,3 +47,19 @@ Completed:
 Project Status: 🚧 In Development
 
 Goal: Build a practical, user-friendly personal finance management platform.
+## Day 18 – 30 November 2026
+
+### Project: SpendWise AI
+
+- Continued SpendWise AI development.
+- Reviewed the project workflow.
+- Updated development documentation.
+- Maintained GitHub contribution streak.
+
+### Tools
+- Acode
+- GitHub
+- Mobile Development
+
+### Status
+- Development ongoing.
