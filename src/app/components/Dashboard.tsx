@@ -48,7 +48,7 @@ const initialTransactions: Transaction[] = [
 ];
 
 const inputStyle =
-  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
+  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500";
 
 type EditModalProps = {
   transaction: Transaction;
@@ -97,13 +97,13 @@ function EditTransactionModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md animate-[modalIn_0.25s_ease-out] rounded-2xl bg-white p-6 shadow-2xl">
+      <div className="w-full max-w-md animate-[modalIn_0.25s_ease-out] rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Edit Transaction
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Update your transaction details
             </p>
           </div>
@@ -111,7 +111,7 @@ function EditTransactionModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X size={20} />
           </button>
@@ -124,8 +124,8 @@ function EditTransactionModal({
               onClick={() => setType("income")}
               className={`rounded-xl border py-3 text-sm font-semibold transition ${
                 type === "income"
-                  ? "border-emerald-500 bg-emerald-50 text-emerald-700"
-                  : "border-slate-200 text-slate-500 hover:bg-slate-50"
+                  ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                  : "border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
               }`}
             >
               Income
@@ -136,8 +136,8 @@ function EditTransactionModal({
               onClick={() => setType("expense")}
               className={`rounded-xl border py-3 text-sm font-semibold transition ${
                 type === "expense"
-                  ? "border-rose-500 bg-rose-50 text-rose-700"
-                  : "border-slate-200 text-slate-500 hover:bg-slate-50"
+                  ? "border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
+                  : "border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
               }`}
             >
               Expense
@@ -145,7 +145,7 @@ function EditTransactionModal({
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Transaction Name
             </label>
             <input
@@ -158,7 +158,7 @@ function EditTransactionModal({
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Amount (₹)
             </label>
             <input
@@ -174,7 +174,7 @@ function EditTransactionModal({
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Category
             </label>
             <input
@@ -187,7 +187,7 @@ function EditTransactionModal({
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Date
             </label>
             <input
@@ -203,7 +203,7 @@ function EditTransactionModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Cancel
             </button>
@@ -336,20 +336,20 @@ export default function Dashboard() {
   // Prevent initial demo data from flashing on refresh
   if (!isLoaded) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-5 sm:p-8">
+    <div className="min-h-screen bg-slate-50 p-5 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 sm:p-8">
       <div className="animate-[fadeIn_0.5s_ease-out]">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Dashboard
         </h1>
 
-        <p className="mt-2 text-slate-500">
+        <p className="mt-2 text-slate-500 dark:text-slate-400">
           Welcome to your personal finance overview.
         </p>
       </div>
@@ -364,10 +364,10 @@ export default function Dashboard() {
             <div
               key={stat.title}
               style={{ animationDelay: `${index * 100}ms` }}
-              className="animate-[fadeIn_0.5s_ease-out_both] rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="animate-[fadeIn_0.5s_ease-out_both] rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-500">
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                   {stat.title}
                 </p>
 
@@ -376,7 +376,7 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <h2 className="mt-5 text-2xl font-bold text-slate-900">
+              <h2 className="mt-5 text-2xl font-bold text-slate-900 dark:text-slate-100">
                 ₹{stat.amount.toLocaleString("en-IN")}
               </h2>
             </div>

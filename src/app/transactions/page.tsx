@@ -196,22 +196,22 @@ export default function TransactionsPage() {
 
   if (!isLoaded) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-5 sm:p-8">
+    <div className="min-h-screen bg-slate-50 p-5 text-slate-900 dark:bg-slate-950 dark:text-slate-100 sm:p-8">
 
       {/* Header */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Transactions
           </h1>
-          <p className="mt-2 text-slate-500">
+          <p className="mt-2 text-slate-500 dark:text-slate-400">
             Manage and track all your income and expenses.
           </p>
         </div>
@@ -227,10 +227,10 @@ export default function TransactionsPage() {
           return (
             <div
               key={card.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-500">
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                   {card.title}
                 </p>
 
@@ -239,7 +239,7 @@ export default function TransactionsPage() {
                 </div>
               </div>
 
-              <h2 className="mt-4 text-2xl font-bold text-slate-900">
+              <h2 className="mt-4 text-2xl font-bold text-slate-900 dark:text-slate-100">
                 {card.value}
               </h2>
             </div>
@@ -248,17 +248,17 @@ export default function TransactionsPage() {
       </div>
 
       {/* Transactions Section */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
 
         <div className="mb-6">
           <div className="flex items-center gap-2">
             <SlidersHorizontal size={19} className="text-indigo-600" />
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               All Transactions
             </h2>
           </div>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Search, filter and organize your transactions.
           </p>
         </div>
@@ -278,14 +278,14 @@ export default function TransactionsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search transactions..."
-              className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
             />
 
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
                 title="Clear search"
               >
                 <X size={17} />
@@ -299,7 +299,7 @@ export default function TransactionsPage() {
             onChange={(e) =>
               setTypeFilter(e.target.value as TypeFilter)
             }
-            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <option value="all">All Types</option>
             <option value="income">Income</option>
@@ -310,7 +310,7 @@ export default function TransactionsPage() {
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <option value="all">All Categories</option>
 
@@ -327,7 +327,7 @@ export default function TransactionsPage() {
             onChange={(e) =>
               setSortBy(e.target.value as SortOption)
             }
-            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -338,9 +338,9 @@ export default function TransactionsPage() {
 
         {/* Results */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Showing{" "}
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-slate-900 dark:text-slate-100">
               {filteredTransactions.length}
             </span>{" "}
             of {transactions.length} transactions
@@ -358,8 +358,8 @@ export default function TransactionsPage() {
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[750px] text-left">
 
-            <thead className="bg-slate-50">
-              <tr className="text-xs uppercase tracking-wider text-slate-500">
+            <thead className="bg-slate-50 dark:bg-slate-800">
+              <tr className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <th className="rounded-l-lg px-5 py-4 font-semibold">
                   Transaction
                 </th>
@@ -378,15 +378,15 @@ export default function TransactionsPage() {
               {filteredTransactions.map((transaction) => (
                 <tr
                   key={transaction.id}
-                  className="border-b border-slate-100 transition-colors hover:bg-indigo-50/40 last:border-0"
+                  className="border-b border-slate-100 transition-colors hover:bg-indigo-50/40 last:border-0 dark:border-slate-800 dark:hover:bg-indigo-950/30"
                 >
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       <div
                         className={`rounded-xl p-2.5 ${
                           transaction.type === "income"
-                            ? "bg-emerald-50 text-emerald-600"
-                            : "bg-rose-50 text-rose-600"
+                            ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300"
+                            : "bg-rose-50 text-rose-600 dark:bg-rose-950 dark:text-rose-300"
                         }`}
                       >
                         {transaction.type === "income" ? (
@@ -396,19 +396,19 @@ export default function TransactionsPage() {
                         )}
                       </div>
 
-                      <span className="font-semibold text-slate-800">
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">
                         {transaction.name}
                       </span>
                     </div>
                   </td>
 
                   <td className="px-5 py-4">
-                    <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+                    <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       {transaction.category}
                     </span>
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-slate-500">
+                  <td className="px-5 py-4 text-sm text-slate-500 dark:text-slate-400">
                     {new Date(
                       transaction.date + "T00:00:00"
                     ).toLocaleDateString("en-IN", {
@@ -438,7 +438,7 @@ export default function TransactionsPage() {
                           setEditingTransaction({ ...transaction })
                         }
                         title="Edit transaction"
-                        className="rounded-lg p-2 text-indigo-600 transition hover:bg-indigo-50"
+                        className="rounded-lg p-2 text-indigo-600 transition hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-indigo-950"
                       >
                         <Pencil size={17} />
                       </button>
@@ -446,7 +446,7 @@ export default function TransactionsPage() {
                       <button
                         onClick={() => handleDelete(transaction.id)}
                         title="Delete transaction"
-                        className="rounded-lg p-2 text-rose-600 transition hover:bg-rose-50"
+                        className="rounded-lg p-2 text-rose-600 transition hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950"
                       >
                         <Trash2 size={17} />
                       </button>
@@ -460,15 +460,15 @@ export default function TransactionsPage() {
                 <tr>
                   <td colSpan={5} className="px-5 py-16 text-center">
                     <div className="mx-auto flex max-w-xs flex-col items-center">
-                      <div className="mb-4 rounded-2xl bg-indigo-50 p-4 text-indigo-500">
+                      <div className="mb-4 rounded-2xl bg-indigo-50 p-4 text-indigo-500 dark:bg-indigo-950 dark:text-indigo-300">
                         <ReceiptText size={30} />
                       </div>
 
-                      <h3 className="font-semibold text-slate-800">
+                      <h3 className="font-semibold text-slate-800 dark:text-slate-200">
                         No transactions found
                       </h3>
 
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         Try changing your search or filters.
                       </p>
                     </div>
@@ -483,16 +483,16 @@ export default function TransactionsPage() {
       {/* Edit Modal */}
       {editingTransaction && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
 
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                 Edit Transaction
               </h2>
 
               <button
                 onClick={() => setEditingTransaction(null)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               >
                 <X size={20} />
               </button>
@@ -506,7 +506,7 @@ export default function TransactionsPage() {
               className="space-y-4"
             >
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Transaction Name
                 </label>
                 <input
@@ -518,12 +518,12 @@ export default function TransactionsPage() {
                       name: e.target.value,
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Amount (₹)
                 </label>
                 <input
@@ -538,12 +538,12 @@ export default function TransactionsPage() {
                       amount: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Category
                 </label>
                 <input
@@ -555,12 +555,12 @@ export default function TransactionsPage() {
                       category: e.target.value,
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Date
                 </label>
                 <input
@@ -573,12 +573,12 @@ export default function TransactionsPage() {
                       date: e.target.value,
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Type
                 </label>
                 <select
@@ -589,7 +589,7 @@ export default function TransactionsPage() {
                       type: e.target.value as "income" | "expense",
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <option value="income">Income</option>
                   <option value="expense">Expense</option>
@@ -600,7 +600,7 @@ export default function TransactionsPage() {
                 <button
                   type="button"
                   onClick={() => setEditingTransaction(null)}
-                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Cancel
                 </button>

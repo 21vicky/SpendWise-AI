@@ -208,22 +208,22 @@ export default function BudgetsPage() {
 
   if (!isLoaded) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-5 sm:p-8">
+    <div className="min-h-screen bg-slate-50 p-5 text-slate-900 dark:bg-slate-950 dark:text-slate-100 sm:p-8">
 
       {/* Header */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Budgets
           </h1>
-          <p className="mt-2 text-slate-500">
+          <p className="mt-2 text-slate-500 dark:text-slate-400">
             Plan your spending and stay in control of your money.
           </p>
         </div>
@@ -245,17 +245,17 @@ export default function BudgetsPage() {
           return (
             <div
               key={card.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-500">
+                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                   {card.title}
                 </p>
                 <div className={`rounded-xl p-3 ${card.bg} ${card.color}`}>
                   <Icon size={21} />
                 </div>
               </div>
-              <h2 className="mt-4 text-2xl font-bold text-slate-900">
+              <h2 className="mt-4 text-2xl font-bold text-slate-900 dark:text-slate-100">
                 {card.value}
               </h2>
             </div>
@@ -264,25 +264,25 @@ export default function BudgetsPage() {
       </div>
 
       {/* Budget List */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-6">
-          <h2 className="text-lg font-bold text-slate-900">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
             Your Monthly Budgets
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Track category-wise spending against your limits.
           </p>
         </div>
 
         {budgets.length === 0 ? (
           <div className="py-16 text-center">
-            <div className="mx-auto mb-4 w-fit rounded-2xl bg-indigo-50 p-4 text-indigo-500">
+            <div className="mx-auto mb-4 w-fit rounded-2xl bg-indigo-50 p-4 text-indigo-500 dark:bg-indigo-950 dark:text-indigo-300">
               <Wallet size={32} />
             </div>
-            <h3 className="font-semibold text-slate-800">
+            <h3 className="font-semibold text-slate-800 dark:text-slate-200">
               No budgets created yet
             </h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Create your first budget to start tracking expenses.
             </p>
             <button
@@ -307,14 +307,14 @@ export default function BudgetsPage() {
               return (
                 <div
                   key={budget.id}
-                  className="rounded-2xl border border-slate-200 p-5 transition hover:border-indigo-200 hover:shadow-md"
+                  className="rounded-2xl border border-slate-200 p-5 transition hover:border-indigo-200 hover:shadow-md dark:border-slate-800 dark:hover:border-indigo-800"
                 >
                   <div className="mb-4 flex items-start justify-between">
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                         {budget.category}
                       </h3>
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                         {new Date(
                           budget.month + "-01T00:00:00"
                         ).toLocaleDateString("en-IN", {
@@ -328,14 +328,14 @@ export default function BudgetsPage() {
                       <button
                         onClick={() => openEditModal(budget)}
                         title="Edit budget"
-                        className="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50"
+                        className="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-indigo-950"
                       >
                         <Pencil size={17} />
                       </button>
                       <button
                         onClick={() => handleDeleteBudget(budget.id)}
                         title="Delete budget"
-                        className="rounded-lg p-2 text-rose-600 hover:bg-rose-50"
+                        className="rounded-lg p-2 text-rose-600 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950"
                       >
                         <Trash2 size={17} />
                       </button>
@@ -344,20 +344,20 @@ export default function BudgetsPage() {
 
                   <div className="mb-3 flex items-end justify-between gap-3">
                     <div>
-                      <p className="text-sm text-slate-500">Spent</p>
-                      <p className="mt-1 text-xl font-bold text-slate-900">
+                      <p className="text-sm text-slate-500 dark:text-slate-400">Spent</p>
+                      <p className="mt-1 text-xl font-bold text-slate-900 dark:text-slate-100">
                         {formatCurrency(spent)}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-slate-500">Budget limit</p>
-                      <p className="mt-1 font-semibold text-slate-700">
+                      <p className="text-sm text-slate-500 dark:text-slate-400">Budget limit</p>
+                      <p className="mt-1 font-semibold text-slate-700 dark:text-slate-300">
                         {formatCurrency(budget.limit)}
                       </p>
                     </div>
                   </div>
 
-                  <div className="h-3 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         exceeded
@@ -377,7 +377,7 @@ export default function BudgetsPage() {
                           ? "text-rose-600"
                           : warning
                             ? "text-amber-600"
-                            : "text-indigo-600"
+                            : "text-indigo-600 dark:text-indigo-300"
                       }`}
                     >
                       {percentage.toFixed(1)}% used
@@ -385,7 +385,7 @@ export default function BudgetsPage() {
 
                     <span
                       className={`text-sm font-medium ${
-                        exceeded ? "text-rose-600" : "text-slate-500"
+                        exceeded ? "text-rose-600" : "text-slate-500 dark:text-slate-400"
                       }`}
                     >
                       {exceeded
@@ -415,14 +415,14 @@ export default function BudgetsPage() {
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                 {editingBudget ? "Edit Budget" : "Create Budget"}
               </h2>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <X size={20} />
               </button>
@@ -430,14 +430,14 @@ export default function BudgetsPage() {
 
             <form onSubmit={handleSaveBudget} className="space-y-4">
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Category
                 </label>
                 <select
                   required
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   {categories.map((item) => (
                     <option key={item} value={item}>
@@ -448,7 +448,7 @@ export default function BudgetsPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Monthly Limit (₹)
                 </label>
                 <input
@@ -459,12 +459,12 @@ export default function BudgetsPage() {
                   value={limit}
                   onChange={(e) => setLimit(e.target.value)}
                   placeholder="e.g. 10000"
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
                   Budget Month
                 </label>
                 <input
@@ -472,7 +472,7 @@ export default function BudgetsPage() {
                   type="month"
                   value={month}
                   onChange={(e) => setMonth(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
 
@@ -480,7 +480,7 @@ export default function BudgetsPage() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                  className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Cancel
                 </button>
